@@ -1,0 +1,13 @@
+[
+  {"identifier":"gui.button.backarrow","x":-113,"y":10,"row":0,"width":20,"height":20,"notifyServer":false,"targetServer":false,"constraints":""},
+  {"identifier":"gui.tasks.title","x":-90,"y":10,"row":0,"width":80,"height":20,"notifyServer":false,"targetServer":false,"constraints":""},
+  {"identifier":"gui.tasks.build.farm_storage","x":-90,"y":10,"row":1,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.storage","x":-90,"y":10,"row":2,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.pasture","x":-90,"y":10,"row":3,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.butcher","x":-90,"y":10,"row":4,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.library","x":-90,"y":10,"row":5,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.church","x":-90,"y":10,"row":6,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.blacksmith","x":-90,"y":10,"row":7,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.build.infirmary","x":-90,"y":10,"row":8,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.back","x":-90,"y":10,"row":9,"width":80,"height":20,"notifyServer":false,"targetServer":false,"constraints":""}
+]

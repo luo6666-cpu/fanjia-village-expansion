@@ -1,0 +1,27 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        maven {
+            name = 'Architectury'
+            url = "https://maven.architectury.dev/"
+        }
+        maven {
+            name = 'Forge'
+            url = "https://files.minecraftforge.net/maven/"
+        }
+        gradlePluginPortal()
+    }
+}
+
+include('common')
+include('fabric')
+// 人间版：Quilt 构建链依赖拉取不稳定，产物面向 Fabric/Forge（Quilt 可直接加载 Fabric 版）
+// include('quilt')
+include('forge')
+
+enableFeaturePreview("NO_IMPLICIT_LOOKUP_IN_PARENT_PROJECTS")
+
+rootProject.name = 'minecraft-comes-alive'

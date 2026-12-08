@@ -1,0 +1,19 @@
+{
+  "color": "ff4caf50",
+  "visible": true,
+  "priority": 3,
+  "blocks": {
+    "#mca:chests": 3,
+    "minecraft:composter": 1,
+    "minecraft:hay_block": 2
+  },
+  "iconU": 3,
+  "iconV": 1,
+  "professions": [
+    "minecraft:farmer"
+  ],
+  "users": [
+    "minecraft:farmer",
+    "minecraft:shepherd"
+  ]
+}

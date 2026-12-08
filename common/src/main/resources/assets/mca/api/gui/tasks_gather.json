@@ -1,0 +1,11 @@
+[
+  {"identifier":"gui.button.backarrow","x":-113,"y":10,"row":0,"width":20,"height":20,"notifyServer":false,"targetServer":false,"constraints":""},
+  {"identifier":"gui.tasks.title","x":-90,"y":10,"row":0,"width":80,"height":20,"notifyServer":false,"targetServer":false,"constraints":""},
+  {"identifier":"gui.tasks.gather.wheat","x":-90,"y":10,"row":1,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.gather.carrot","x":-90,"y":10,"row":2,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.gather.potato","x":-90,"y":10,"row":3,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.gather.coal","x":-90,"y":10,"row":4,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.gather.iron","x":-90,"y":10,"row":5,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.gather.copper","x":-90,"y":10,"row":6,"width":80,"height":20,"notifyServer":true,"targetServer":false,"constraints":"player_mayor"},
+  {"identifier":"gui.tasks.back","x":-90,"y":10,"row":7,"width":80,"height":20,"notifyServer":false,"targetServer":false,"constraints":""}
+]

@@ -1,0 +1,10 @@
+{
+  "color": "ffaaaaaa",
+  "visible": false,
+  "priority": 1,
+  "blocks": {
+    "minecraft:blast_furnace": 1
+  },
+  "professions": ["minecraft:armorer"],
+  "users": ["minecraft:armorer"]
+}

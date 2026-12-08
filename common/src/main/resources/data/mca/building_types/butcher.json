@@ -1,0 +1,14 @@
+{
+  "color": "ffaaaaaa",
+  "visible": false,
+  "priority": 1,
+  "blocks": {
+    "minecraft:smoker": 1
+  },
+  "professions": [
+    "minecraft:butcher"
+  ],
+  "users": [
+    "minecraft:butcher"
+  ]
+}

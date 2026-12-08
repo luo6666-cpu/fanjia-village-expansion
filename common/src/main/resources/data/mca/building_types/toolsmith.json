@@ -1,0 +1,10 @@
+{
+  "color": "ffaaaaaa",
+  "visible": false,
+  "priority": 1,
+  "blocks": {
+    "minecraft:smithing_table": 1
+  },
+  "professions": ["minecraft:toolsmith"],
+  "users": ["minecraft:toolsmith"]
+}

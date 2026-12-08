@@ -1,0 +1,10 @@
+{
+  "color": "ffaaaaaa",
+  "visible": false,
+  "priority": 1,
+  "blocks": {
+    "minecraft:grindstone": 1
+  },
+  "professions": ["minecraft:weaponsmith"],
+  "users": ["minecraft:weaponsmith"]
+}

@@ -1,0 +1,34 @@
+modLoader = "javafml"
+loaderVersion = "[44,)"
+#issueTrackerURL = ""
+updateJSONURL = "${update_json_url}"
+license = "GNU"
+
+[[mods]]
+modId = "mca"
+version = "${version}"
+displayName = "凡家物语：重生 · 人间版"
+authors = "Luke100000, S0llace, CDAGaming, ffrannny, jahx_senpoopie, WildBamaBoy, SheWolfDeadly"
+description = '''
+凡家物语：重生 1.20.1 人间版：补全 12 种性格的中文台词，润色核心界面文本，让中文玩家也能听到村民的性格与故事。
+'''
+logoFile = "mca.png"
+
+[[dependencies.mca]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mca]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.mca]]
+    modId="architectury"
+    mandatory=true
+    versionRange="[9.0.8,)"
+    ordering="AFTER"
+    side="BOTH"

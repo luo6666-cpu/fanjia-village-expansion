@@ -1,0 +1,19 @@
+{
+  "color": "ffffe082",
+  "visible": true,
+  "priority": 4,
+  "blocks": {
+    "minecraft:bell": 1,
+    "#minecraft:candles": 2,
+    "minecraft:bookshelf": 2
+  },
+  "noBeds": true,
+  "iconU": 7,
+  "iconV": 1,
+  "professions": [
+    "minecraft:cleric"
+  ],
+  "users": [
+    "minecraft:cleric"
+  ]
+}

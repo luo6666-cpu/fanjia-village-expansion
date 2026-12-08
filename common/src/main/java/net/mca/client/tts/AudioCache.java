@@ -1,0 +1,114 @@
+package net.mca.client.tts;
+
+import net.mca.MCA;
+import net.mca.client.tts.sound.PCMAudioStream;
+
+import java.io.*;
+import java.math.BigInteger;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
+
+public class AudioCache {
+    private static final int MIN_SIZE = 128;
+    private static final String CACHE_DIR = "tts_cache/";
+
+    public static Map<String, PCMAudioStream> inMemory = new ConcurrentHashMap<>();
+
+    private static void setInMemoryAudio(String identifier, ByteBuffer buffer) {
+        if (inMemory.containsKey(identifier)) {
+            inMemory.get(identifier).setBuffer(buffer);
+        } else {
+            inMemory.put(identifier, new PCMAudioStream(buffer));
+        }
+    }
+
+    public static PCMAudioStream getPCMAudioStream(String identifier) {
+        if (inMemory.containsKey(identifier)) {
+            return inMemory.get(identifier);
+        } else {
+            return new PCMAudioStream(readFromDisk(identifier));
+        }
+    }
+
+    public static boolean get(String identifier, Consumer<OutputStream> retriever, boolean persistent) {
+        if (persistent) {
+            return cachedRetrieve(identifier, retriever);
+        } else {
+            ByteBuffer byteBuffer = retrieve(retriever);
+            if (byteBuffer == null) {
+                return false;
+            } else {
+                AudioCache.setInMemoryAudio(identifier, byteBuffer);
+                return true;
+            }
+        }
+    }
+
+    private static ByteBuffer retrieve(Consumer<OutputStream> retriever) {
+        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+            retriever.accept(baos);
+            return ByteBuffer.wrap(baos.toByteArray());
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    public static ByteBuffer readFromDisk(String identifier) {
+        File cacheFile = new File(CACHE_DIR, identifier);
+        if (!isSane(cacheFile)) return null;
+
+        try (FileInputStream fis = new FileInputStream(cacheFile)) {
+            return ByteBuffer.wrap(fis.readAllBytes());
+        } catch (IOException e) {
+            MCA.LOGGER.error("Failed to retrieve cached audio file: {}", identifier, e);
+            return null;
+        }
+    }
+
+    public static boolean cachedRetrieve(String identifier, Consumer<OutputStream> retriever) {
+        try {
+            File cacheFile = new File(CACHE_DIR, identifier);
+            if (isSane(cacheFile)) {
+                return true;
+            } else {
+                //noinspection ResultOfMethodCallIgnored
+                cacheFile.getParentFile().mkdirs();
+                try (FileOutputStream fos = new FileOutputStream(cacheFile)) {
+                    retriever.accept(fos);
+                }
+                return isSane(cacheFile);
+            }
+        } catch (IOException e) {
+            MCA.LOGGER.error("Failed to cache audio file: {}", identifier, e);
+            return false;
+        }
+    }
+
+    private static boolean isSane(File cacheFile) {
+        return cacheFile.exists() && cacheFile.length() > MIN_SIZE;
+    }
+
+    // chs.113 修复：原来是一个静态共享的 MessageDigest，被多个 ForkJoinPool 线程并发 update/digest
+    // （两个村民同时说话就会踩），MessageDigest 明确不是线程安全的 → 哈希错乱/缓存文件名错。
+    // 每次调用新建一个实例（SHA-256 实例化开销可忽略）。
+    private static final String DIGEST_ALGORITHM = "SHA-256";
+
+    public static String getHash(String text) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance(DIGEST_ALGORITHM);
+            return toHex(digest.digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8))).toLowerCase(Locale.ROOT);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    public static String toHex(byte[] bytes) {
+        BigInteger bi = new BigInteger(1, bytes);
+        return String.format(Locale.ROOT, "%0" + (bytes.length << 1) + "X", bi);
+    }
+}

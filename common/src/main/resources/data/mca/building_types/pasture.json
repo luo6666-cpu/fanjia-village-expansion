@@ -1,0 +1,18 @@
+{
+  "color": "ff8bc34a",
+  "visible": true,
+  "priority": 2,
+  "blocks": {
+    "#minecraft:fences": 8,
+    "minecraft:hay_block": 1
+  },
+  "iconU": 5,
+  "iconV": 1,
+  "professions": [
+    "minecraft:shepherd"
+  ],
+  "users": [
+    "minecraft:shepherd",
+    "minecraft:butcher"
+  ]
+}

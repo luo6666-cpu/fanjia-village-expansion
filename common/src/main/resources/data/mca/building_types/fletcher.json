@@ -1,0 +1,10 @@
+{
+  "color": "ffaaaaaa",
+  "visible": false,
+  "priority": 1,
+  "blocks": {
+    "minecraft:fletching_table": 1
+  },
+  "professions": ["minecraft:fletcher"],
+  "users": ["minecraft:fletcher"]
+}
