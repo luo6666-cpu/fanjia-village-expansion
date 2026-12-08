@@ -1,4 +1,4 @@
-# 一键推送到 GitHub
+﻿# 一键推送到 GitHub
 #
 # 用法：
 #   1. 到 https://github.com/settings/tokens 生成 classic PAT，勾选 repo
@@ -66,7 +66,8 @@ if ($exists) {
     } | ConvertTo-Json
     Invoke-RestMethod -Method Post -Uri 'https://api.github.com/user/repos' `
         -Headers $headers -Body $body -ContentType 'application/json' | Out-Null
-    Write-Host "      已创建（$(if($Private){'私有'}else{'公开'})）" -ForegroundColor Green
+    $vis = if ($Private) { '私有' } else { '公开' }
+    Write-Host "      已创建（$vis）" -ForegroundColor Green
 }
 
 # ---------- 3. 关联远程 ----------
