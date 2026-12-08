@@ -1,0 +1,72 @@
+# ===== 构建产物 =====
+build/
+.gradle/
+out/
+bin/
+*.class
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.metadata/
+.classpath
+.project
+*.launch
+
+# ===== Gradle / Loom / Architectury 缓存 =====
+.architectury-transformer/
+loom-cache/
+remapped_working/
+run/
+
+# ===== 日志 =====
+logs/
+*.log
+
+# ===== 本地配置与密钥（绝不提交）=====
+local.properties
+*.env
+.env
+key.json
+/immersiveLibraryToken
+/scripts/TTS/.env
+/scripts/TTS/output/
+/scripts/TTS/working/
+/scripts/TTS/key.json
+/scripts/TTS/temp.pcm
+/scripts/topMembers.json
+/scripts/translated/
+*.kate-swp
+
+# ===== 存档 / 世界数据（绝不提交）=====
+saves/
+world/
+world_*/
+region/
+*.mca
+*.mcr
+level.dat
+level.dat_old
+session.lock
+
+# ===== 二进制发行包（用 Releases 发布，不进仓库）=====
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== 编辑器/系统临时文件 =====
+*.psd
+*.kra
+*.orig
+*.rej
+*.bak
+*.broken
+*.pre-retreat
+Thumbs.db
+Desktop.ini
+.DS_Store
+__pycache__/
+*.pyc
